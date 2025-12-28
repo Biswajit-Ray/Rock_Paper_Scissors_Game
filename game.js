@@ -20,7 +20,17 @@ function getPlayerChoice() {
 }
 gCC = getComputerChoice();
 gPC = getPlayerChoice();
-let PlayerScore, ComputerScore, RoundCount;
+let PlayerScore = 0,
+  ComputerScore = 0;
+function roundcounter() {
+  let RoundCount = parseInt(
+    prompt("Please the number of rounds you want to play")
+  );
+  if (RoundCount % 2 === 0) {
+    alert("Please enter an odd integer");
+  }
+  return RoundCount;
+}
 
 function ComPare() {
   if (gPC === "rock") {
@@ -35,7 +45,7 @@ function ComPare() {
     }
   } else if (gPC === "paper") {
     if (gCC === "rock") {
-      alert("You lucked out this time");
+      alert("You lucked out this time!");
       PlayerScore++;
     } else if (gCC === "paper") {
       alert("Oooh What a coincidcence!");
@@ -43,5 +53,17 @@ function ComPare() {
       alert("Seems like AI takeover isn't very far away");
       ComputerScore++;
     }
+  } else if (gPC === "scissor") {
+    if (gCC === "rock") {
+      alert("Seems like AI takeover isn't very far away");
+      ComputerScore++;
+    } else if (gCC === "paper") {
+      alert("You lucked out this time");
+      PlayerScore++;
+    } else {
+      alert("Oooh What a coincidcence!");
+    }
+  } else {
+    alert("Something Went Wrong!!!");
   }
 }
