@@ -20,19 +20,27 @@ function getPlayerChoice() {
 }
 gCC = getComputerChoice();
 gPC = getPlayerChoice();
-let PlayerScore = 0,
-  ComputerScore = 0;
+let PlayerScore = 0;
+ComputerScore = 0;
+RoundCounter = 0;
+RoundCount = 0;
 function roundcounter() {
+  //COUNTS ROUNDS TO END THE GAME!!!!
   let RoundCount = parseInt(
     prompt("Please the number of rounds you want to play")
   );
-  if (RoundCount % 2 === 0) {
-    alert("Please enter an odd integer");
-  }
+
   return RoundCount;
+  while (RoundCount % 2 === 0) {
+    alert("Please enter an odd integer");
+    RoundCount = parseInt(
+      prompt("Please the number of rounds you want to play")
+    );
+  }
 }
 
 function ComPare() {
+  //PLAYS THE GAME ONCE!!!!!!
   if (gPC === "rock") {
     if (gCC === "rock") {
       alert("Oooh What a coincidcence!");
@@ -66,4 +74,16 @@ function ComPare() {
   } else {
     alert("Something Went Wrong!!!");
   }
+  console.log(PlayerScore);
+  console.log(ComputerScore);
+  RoundCount++;
+  return 0;
 }
+function game() {
+  while (RoundCounter < RoundCount) {
+    getComputerChoice();
+    getPlayerChoice();
+    ComPare();
+  }
+}
+game();
