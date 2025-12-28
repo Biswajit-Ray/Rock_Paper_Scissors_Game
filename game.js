@@ -1,4 +1,10 @@
 console.log("Hello World");
+let gCC,
+  gPC,
+  PlayerScore = 0,
+  ComputerScore = 0,
+  RoundCounter = 0,
+  RoundCount = 1;
 function getComputerChoice() {
   let Computerchoice;
   let chance = Math.random() * 10;
@@ -18,25 +24,19 @@ function getPlayerChoice() {
   console.log(PlayerChoice);
   return PlayerChoice;
 }
-gCC = getComputerChoice();
-gPC = getPlayerChoice();
-let PlayerScore = 0;
-ComputerScore = 0;
-RoundCounter = 0;
-RoundCount = 0;
+
 function roundcounter() {
   //COUNTS ROUNDS TO END THE GAME!!!!
   let RoundCount = parseInt(
     prompt("Please the number of rounds you want to play")
   );
-
-  return RoundCount;
-  while (RoundCount % 2 === 0) {
+  while (RoundCount % 2 === 0 && RoundCount < 15) {
     alert("Please enter an odd integer");
     RoundCount = parseInt(
       prompt("Please the number of rounds you want to play")
     );
   }
+  return RoundCount;
 }
 
 function ComPare() {
@@ -76,14 +76,16 @@ function ComPare() {
   }
   console.log(PlayerScore);
   console.log(ComputerScore);
-  RoundCount++;
+
   return 0;
 }
 function game() {
   while (RoundCounter < RoundCount) {
-    getComputerChoice();
+    roundcounter();
     getPlayerChoice();
+    getComputerChoice();
     ComPare();
+    RoundCounter++;
   }
 }
 game();
