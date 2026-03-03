@@ -1,0 +1,16 @@
+body {
+    background-color: #FAEBD7;
+    display: flex;
+    height: 80vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+button {
+    color: rgb(195, 195, 55);
+    background-color: rgb(64, 42, 187);
+    border-color: rgb(243, 243, 246);
+}
