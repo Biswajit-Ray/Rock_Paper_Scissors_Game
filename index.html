@@ -3,10 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script defer src="game.js"></script>
+    <title>Rock Paper Scissors Game</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <h1>ROCK-PAPER-SCISSORS</h1>
     
+    <div class="score-display">
+        Player: <span id="pl-score">0</span> | Computer: <span id="pc-score">0</span>
+    </div>
+
+    <div class="gameinterface">
+        <button id="Start">Start Game</button>
+    </div>
+
+    <div class="scoreboard">
+        <table id="results-table">
+            <thead>
+                <tr>
+                    <th>Round</th>
+                    <th>Player's Choice</th>
+                    <th>Computer's Choice</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <script src="game.js"></script>
 </body>
 </html>
